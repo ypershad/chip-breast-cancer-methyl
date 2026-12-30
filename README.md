@@ -7,7 +7,6 @@ This repository holds **code only**. It contains no participant data, no results
 ## Contents
 
 - [Repository layout](#repository-layout)
-- [What is not here](#what-is-not-here)
 - [Running the code](#running-the-code)
 - [Software](#software)
 - [Conventions](#conventions)
@@ -51,16 +50,6 @@ bc-chip-metastasis/
 
 Supplementary figures sit with the main figure they extend. The [panel index](#panel-index) lists every panel and its script.
 
-## What is not here
-
-- **Participant data.** Clinical data, CHIP calls and blood methylation are individual-level and controlled-access. None of it is in this repository.
-- **Results and intermediate files.** No tables, model outputs, methylation objects, figures, reference matrices or score weights are included.
-- **Upstream steps.** Cohort construction, CHIP calling, germline genotype extraction and the descriptive analyses were run in a secure cloud workspace and are kept in a private repository. Script headers refer to these as "notebook NN". The scripts here start from the analysis tables those steps produce.
-- **Panels drawn upstream.** Figure 1A–F, Supplementary Figure 1A, Supplementary Figure 3B and Table S1 were produced outside this code and have no script here.
-- **Collaborator analyses.** The tumour RNA-seq and genotype models in Figure 4C–E were fitted by a collaborator. The scripts here read those summary statistics and draw the panels; they do not refit anything.
-
-Public inputs that the code downloads or expects: TCGA and CPTAC-3 tumour methylation arrays from the NCI Genomic Data Commons, clonal haematopoiesis calls for those cohorts (Buttigieg et al. 2025), blood CHIP EWAS summary statistics (Kirmani et al. 2025), MSigDB Hallmark gene sets, the Zhou-lab HM450 hg38 manifest, and biolearn clock coefficient files.
-
 ## Running the code
 
 The folders here are arranged for reading, not for running in place. Scripts were written against three working folders and still use those paths:
@@ -72,6 +61,8 @@ The folders here are arranged for reading, not for running in place. Scripts wer
 | `figure3_blood_methylation/panelD_*` | `~/Desktop/tcga_methyl/` with the scripts in `scripts/` | |
 
 To rerun, copy the scripts into a `scripts/` folder of the matching working directory, or edit the path variables at the top of each script. Input paths are placeholders for files that are not distributed. The label of the main sequencing run is read from the `BC_MAIN_RUN_ID` environment variable.
+
+Public inputs that the code downloads or expects: TCGA and CPTAC-3 tumour methylation arrays from the NCI Genomic Data Commons, clonal haematopoiesis calls for those cohorts (Buttigieg et al. 2025), blood CHIP EWAS summary statistics (Kirmani et al. 2025), MSigDB Hallmark gene sets, the Zhou-lab HM450 hg38 manifest, and biolearn clock coefficient files.
 
 ## Software
 
@@ -255,7 +246,6 @@ Folder: [`figure4_tert/`](figure4_tert/)
 
 | Panel | Script |
 |---|---|
-| Fig. 1A–F | not in this repository |
 | Fig. 1G | [bc_chip_17](figure1_chip_and_therapy/bc_chip_17_chemo_vs_endocrine_by_time.R) |
 | Fig. 2A–B | [bc_chip_18](figure2_chip_and_metastasis/bc_chip_18_km_styled.R), [bc_chip_19](figure2_chip_and_metastasis/bc_chip_19_survival_from_draw.R) |
 | Fig. 2C | [bc_chip_28](figure2_chip_and_metastasis/bc_chip_28_variant_number.R) |
@@ -272,12 +262,10 @@ Folder: [`figure4_tert/`](figure4_tert/)
 | Fig. 4B | [bc_chip_23](figure4_tert/bc_chip_23_germline_il6r_tert_stratified.R) |
 | Fig. 4C–D | [bc_chip_41](figure4_tert/bc_chip_41_cptac_tert_rs2853677.R) |
 | Fig. 4E | [bc_chip_52](figure4_tert/bc_chip_52_cptac_tert_ch_specific_waterfall.R), [bc_chip_53](figure4_tert/bc_chip_53_plot_cptac_tert_noch_vs_ch.R) |
-| Fig. S1A | not in this repository |
 | Fig. S1B | [bc_chip_17b](figure1_chip_and_therapy/bc_chip_17b_chemo_endocrine_exclusive.R) |
 | Fig. S2A–B | [bc_chip_18](figure2_chip_and_metastasis/bc_chip_18_km_styled.R), [bc_chip_19](figure2_chip_and_metastasis/bc_chip_19_survival_from_draw.R) |
 | Fig. S2C | [bc_chip_42](figure2_chip_and_metastasis/bc_chip_42_age_stratified_forest.R) |
 | Fig. S3A | [plot_volcano_12182026.R](figure3_blood_methylation/panelA_volcano/plot_volcano_12182026.R) |
-| Fig. S3B | not in this repository |
 | Fig. S3C | [plot_cytokine_enrichment.R](figure3_blood_methylation/panelC_cytokine_gene_sets/plot_cytokine_enrichment.R) |
 | Fig. S4 | [plot_clocks_styled.R](figure3_blood_methylation/panelEF_epigenetic_clocks/plot_clocks_styled.R) |
 | Fig. S5 | [plot_clocks_km_12182026.R](figure3_blood_methylation/panelEF_epigenetic_clocks/plot_clocks_km_12182026.R) |
