@@ -238,9 +238,9 @@ Folder: [`figure4_tert/`](figure4_tert/)
 |---|---|---|
 | Fig. 4A | [bc_chip_25_km_tert_by_chip.R](figure4_tert/bc_chip_25_km_tert_by_chip.R) | Kaplan–Meier curves for TERT G/G vs A carrier by CHIP status. |
 | Fig. 4B | [bc_chip_23_germline_il6r_tert_stratified.R](figure4_tert/bc_chip_23_germline_il6r_tert_stratified.R) | Hazard ratios by genotype across CHIP status, clone size and driver gene, against one common reference. |
-| Fig. 4C–D | [bc_chip_41_cptac_tert_rs2853677.R](figure4_tert/bc_chip_41_cptac_tert_rs2853677.R) | CPTAC: genotype against metastatic stage and against tumour-infiltrating clonal haematopoiesis, from collaborator model outputs, re-expressed per G allele. |
-| Fig. 4E, S6 | [bc_chip_52_cptac_tert_ch_specific_waterfall.R](figure4_tert/bc_chip_52_cptac_tert_ch_specific_waterfall.R) | CPTAC tumour RNA-seq: screens all Hallmark gene sets for a G-allele effect that differs by clonal haematopoiesis group. Preranked enrichment with Benjamini–Hochberg correction across sets. |
-| Fig. 4E, S6 | [bc_chip_53_plot_cptac_tert_noch_vs_ch.R](figure4_tert/bc_chip_53_plot_cptac_tert_noch_vs_ch.R) | Draws the enrichment scores by group: the top sets for Fig. 4E and all sets for Fig. S6. |
+| Fig. 4C | [bc_chip_41_cptac_tert_rs2853677.R](figure4_tert/bc_chip_41_cptac_tert_rs2853677.R) | CPTAC: genotype against metastatic stage, from collaborator model outputs, re-expressed per G allele. The script also tabulates genotype against tumour-infiltrating clonal haematopoiesis, which is not shown in the paper. |
+| Fig. 4D, S6 | [bc_chip_52_cptac_tert_ch_specific_waterfall.R](figure4_tert/bc_chip_52_cptac_tert_ch_specific_waterfall.R) | CPTAC tumour RNA-seq: screens all Hallmark gene sets for a G-allele effect that differs by clonal haematopoiesis group. Preranked enrichment with Benjamini–Hochberg correction across sets. |
+| Fig. 4D, S6 | [bc_chip_53_plot_cptac_tert_noch_vs_ch.R](figure4_tert/bc_chip_53_plot_cptac_tert_noch_vs_ch.R) | Draws the enrichment scores by group: the top sets for Fig. 4D and all sets for Fig. S6. |
 
 ## Panel index
 
@@ -260,8 +260,8 @@ Folder: [`figure4_tert/`](figure4_tert/)
 | Fig. 3F | [plot_clocks_km_12182026.R](figure3_blood_methylation/panelEF_epigenetic_clocks/plot_clocks_km_12182026.R) |
 | Fig. 4A | [bc_chip_25](figure4_tert/bc_chip_25_km_tert_by_chip.R) |
 | Fig. 4B | [bc_chip_23](figure4_tert/bc_chip_23_germline_il6r_tert_stratified.R) |
-| Fig. 4C–D | [bc_chip_41](figure4_tert/bc_chip_41_cptac_tert_rs2853677.R) |
-| Fig. 4E | [bc_chip_52](figure4_tert/bc_chip_52_cptac_tert_ch_specific_waterfall.R), [bc_chip_53](figure4_tert/bc_chip_53_plot_cptac_tert_noch_vs_ch.R) |
+| Fig. 4C | [bc_chip_41](figure4_tert/bc_chip_41_cptac_tert_rs2853677.R) |
+| Fig. 4D | [bc_chip_52](figure4_tert/bc_chip_52_cptac_tert_ch_specific_waterfall.R), [bc_chip_53](figure4_tert/bc_chip_53_plot_cptac_tert_noch_vs_ch.R) |
 | Fig. S1B | [bc_chip_17b](figure1_chip_and_therapy/bc_chip_17b_chemo_endocrine_exclusive.R) |
 | Fig. S2A–B | [bc_chip_18](figure2_chip_and_metastasis/bc_chip_18_km_styled.R), [bc_chip_19](figure2_chip_and_metastasis/bc_chip_19_survival_from_draw.R) |
 | Fig. S2C | [bc_chip_42](figure2_chip_and_metastasis/bc_chip_42_age_stratified_forest.R) |
