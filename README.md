@@ -1,6 +1,6 @@
-# Clonal haematopoiesis and distant metastasis in breast cancer: analysis code
+# Clonal hematopoiesis and distant metastasis in breast cancer: analysis code
 
-Code behind the figures of a study of clonal haematopoiesis of indeterminate potential (CHIP), blood DNA methylation and distant metastasis in women with breast cancer.
+Code behind the figures of a study of clonal hematopoiesis of indeterminate potential (CHIP), blood DNA methylation and distant metastasis in women with breast cancer.
 
 This repository holds **code only**. It contains no participant data, no results, no figures, no methylation objects and no reference or weight files.
 
