@@ -1,0 +1,18 @@
+#!/usr/bin/env Rscript
+# Forest plot: correlation (Spearman) between the Kirmani et al. blood CHIP effect and the tumour TI-CH effect of the same gene, across that gene's Kirmani CpGs,
+# within myeloid, lymphoid and tumour cells.  Input: tich_signature/kirmani/permutation_summary.tsv (tich_10c) and figures/tich_kirmani_vs_tumour_tca.tsv (tich_10b).
+# Point = TCA estimate (as in the scatter figure).  The permutation test was run on the regression (CellDMC-form OLS) version of the model; its estimate is kept in the .tsv only.
+# NOTE: for TET2 myeloid the TCA and regression estimates disagree, so the permutation P shown there does not test the plotted TCA value.
+# Bar = TCA estimate +/- 1.96 x SD of the permutation null (1,000 shuffles of CH status within cancer type; regression model).  P = two-sided permutation P.
+# No P values are drawn; myeloid rows are red and the others blue to highlight the compartment, not significance (user request); permutation P values remain in the .tsv.   Output: figures/tich_kirmani_vs_tumour_forest.{pdf,png,tsv}
+invisible(Sys.setlocale("LC_CTYPE", "en_US.UTF-8")); suppressPackageStartupMessages({library(data.table); library(ggplot2)})
+S <- fread("tich_signature/kirmani/permutation_summary.tsv")[statistic == "rho"]; n <- fread("figures/tich_kirmani_vs_tumour_tca.tsv"); S[, gene := c(d3 = "DNMT3A", t2 = "TET2")[substr(term, 1, 2)]][, cell := c(Mye = "Myeloid cells", Lym = "Lymphoid cells", Epi = "Tumour cells")[sub(".*_", "", term)]]
+S <- merge(S, n[, .(gene = kirmani_ewas, cell = tumour_cell_type, cpgs)], by = c("gene", "cell")); S[, lo := observed_tca - 1.96 * null_sd][, hi := observed_tca + 1.96 * null_sd][, sig := factor(fifelse(p_two_sided < .05, "sig", "ns"), c("sig", "ns"))][, cell := factor(cell, rev(c("Myeloid cells", "Lymphoid cells", "Tumour cells")))]
+S[, panel := sprintf("%s: Kirmani %s CpGs vs %s TI-CH\n(%s CpGs)", gene, gene, gene, trimws(format(cpgs, big.mark = ",")))][, txt := sub("^-0.00$", "0.00", sprintf("%.2f", observed_tca))]
+fwrite(S[, .(gene, cell, cpgs, rho_tca = observed_tca, rho_regression = observed_ols, null_sd, lo = round(lo, 3), hi = round(hi, 3), permutation_p = p_two_sided)], "figures/tich_kirmani_vs_tumour_forest.tsv", sep = "\t"); xr <- c(min(S$lo) - 0.02, max(S$hi) + 0.02); tx <- xr[2] + 0.03
+p <- ggplot(S, aes(observed_tca, cell)) + geom_vline(xintercept = 0, linetype = 2, colour = "grey50", linewidth = 0.35) + geom_errorbarh(aes(xmin = lo, xmax = hi, colour = cell == "Myeloid cells"), height = 0, linewidth = 0.6) + geom_point(aes(colour = cell == "Myeloid cells"), size = 2.8) + scale_colour_manual(values = c(`TRUE` = "#D6402B", `FALSE` = "#3B7BB5"), guide = "none") +
+  geom_text(aes(x = tx, label = txt), hjust = 0, size = 2.9) + annotate("text", x = tx, y = 3.62, label = "rho", hjust = 0, size = 2.6, fontface = "bold") + facet_wrap(~ panel, nrow = 1) +
+  scale_x_continuous(breaks = seq(-0.2, 0.3, 0.1)) + coord_cartesian(xlim = c(xr[1], tx + 0.07), ylim = c(0.6, 3.75), clip = "off") +
+  labs(x = "Correlation between blood CHIP effect and tumour TI-CH effect across CpGs (Spearman rho)", y = NULL) +
+  theme_classic(base_size = 10) + theme(axis.text = element_text(colour = "black"), strip.background = element_blank(), strip.text = element_text(face = "bold", size = 9), plot.title = element_text(size = 10.5, face = "bold"), plot.subtitle = element_text(size = 8, colour = "grey25"), legend.position = "bottom", panel.spacing = unit(1.2, "lines"))
+for (dev in c("pdf", "png")) { quartz(type = dev, file = paste0("figures/tich_kirmani_vs_tumour_forest.", dev), width = 8, height = 2.7, dpi = 300, bg = "white"); print(p); invisible(dev.off()) }; print(fread("figures/tich_kirmani_vs_tumour_forest.tsv"))
